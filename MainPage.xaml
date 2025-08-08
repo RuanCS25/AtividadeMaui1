@@ -1,0 +1,32 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AtividadeMaui1.MainPage"
+             Title="Calculadora de IMC">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label Text="Calculadora de IMC" TextColor="White" />
+
+
+        <Entry x:Name="PesoEntry" Placeholder="Peso (kg)" Keyboard="Numeric" />
+
+        <Entry x:Name="AlturaEntry" Placeholder="Altura (m)" Keyboard="Numeric" />
+
+        <Button Text="Calcular IMC" Clicked="OnCalcularIMCClicked" />
+
+        <Label x:Name="ResultadoLabel"/>
+
+        <Label Text="Índice de Massa Corporal" />
+
+        <CollectionView x:Name="ImcCollectionView"
+                        ItemsSource="{Binding ImcTabela}"
+                        IsEnabled="False">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding}" Style="{StaticResource ListItemLabel}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
